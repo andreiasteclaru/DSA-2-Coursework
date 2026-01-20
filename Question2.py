@@ -6,8 +6,7 @@ import matplotlib.pyplot as plt
 # Minimum Spanning Tree using Kruskal's Algorithm
 
 def MyMinimumSpanningTree(Graph) -> nx.Graph:
-    print("Running Kruskal's Minimum Spanning Tree Algorithm")
- 
+    print("\nRunning Kruskal's Minimum Spanning Tree Algorithm")
 
     mst = nx.Graph()
     mst.add_nodes_from(Graph.nodes)
@@ -19,7 +18,7 @@ def MyMinimumSpanningTree(Graph) -> nx.Graph:
     for u, v, data in edges:
         print(f"{u} -- {v} (weight = {data['weight']})")
 
-    # Union-Find data structure
+    # Union-Find structure
     parent = {node: node for node in Graph.nodes}
 
     def find(node):
@@ -28,9 +27,7 @@ def MyMinimumSpanningTree(Graph) -> nx.Graph:
         return parent[node]
 
     def union(u, v):
-        root_u = find(u)
-        root_v = find(v)
-        parent[root_v] = root_u
+        parent[find(v)] = find(u)
 
     print("\nStep-by-step MST construction:")
     for u, v, data in edges:
@@ -45,22 +42,24 @@ def MyMinimumSpanningTree(Graph) -> nx.Graph:
 
 
 
-# Function to draw graphs
+# Function to draw graphs with fixed layout
 
-def draw_graph(G, title):
-    pos = nx.spring_layout(G, seed=1)
+def draw_graph(G, title, pos):
     edge_labels = nx.get_edge_attributes(G, 'weight')
 
     plt.figure()
-    nx.draw(G, pos, with_labels=True, node_color='lightblue',
-            node_size=1500, font_size=10)
+    nx.draw(G, pos, with_labels=True,
+            node_color='lightblue',
+            node_size=1500,
+            font_size=10)
+
     nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels)
     plt.title(title)
     plt.show()
 
 
-# GRAPH 1 (6 nodes, 10 edges)
 
+# GRAPH 1 (6 nodes, 10 edges)
 G1 = nx.Graph()
 G1.add_weighted_edges_from([
     (1, 2, 4),
@@ -75,14 +74,15 @@ G1.add_weighted_edges_from([
     (5, 6, 9)
 ])
 
-draw_graph(G1, "Original Graph 1")
+pos1 = nx.spring_layout(G1, seed=1)
+
+draw_graph(G1, "Original Graph 1", pos1)
 mst1 = MyMinimumSpanningTree(G1)
-draw_graph(mst1, "MST of Graph 1")
+draw_graph(mst1, "MST of Graph 1", pos1)
 
 
 
 # GRAPH 2 (5 nodes, 8 edges)
-
 G2 = nx.Graph()
 G2.add_weighted_edges_from([
     ('A', 'B', 2),
@@ -95,14 +95,15 @@ G2.add_weighted_edges_from([
     ('D', 'E', 8)
 ])
 
-draw_graph(G2, "Original Graph 2")
+pos2 = nx.spring_layout(G2, seed=1)
+
+draw_graph(G2, "Original Graph 2", pos2)
 mst2 = MyMinimumSpanningTree(G2)
-draw_graph(mst2, "MST of Graph 2")
+draw_graph(mst2, "MST of Graph 2", pos2)
 
 
 
 # GRAPH 3 (5 nodes, 8 edges)
-
 G3 = nx.Graph()
 G3.add_weighted_edges_from([
     (10, 20, 1),
@@ -115,9 +116,13 @@ G3.add_weighted_edges_from([
     (10, 50, 8)
 ])
 
-draw_graph(G3, "Original Graph 3")
+pos3 = nx.spring_layout(G3, seed=1)
+
+draw_graph(G3, "Original Graph 3", pos3)
 mst3 = MyMinimumSpanningTree(G3)
-draw_graph(mst3, "MST of Graph 3")
+draw_graph(mst3, "MST of Graph 3", pos3)
+
+    
 
 
 
