@@ -57,8 +57,6 @@ def draw_graph(G, title, pos):
     plt.title(title)
     plt.show()
 
-
-
 # GRAPH 1 (6 nodes, 10 edges)
 G1 = nx.Graph()
 G1.add_weighted_edges_from([
@@ -121,8 +119,3 @@ pos3 = nx.spring_layout(G3, seed=1)
 draw_graph(G3, "Original Graph 3", pos3)
 mst3 = MyMinimumSpanningTree(G3)
 draw_graph(mst3, "MST of Graph 3", pos3)
-
-    
-
-
-
